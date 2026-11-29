@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F5EBDD;
+  --color-cobalt: #2547D0;
+  --color-tangerine: #FF603D;
+  --color-acid: #D8F13D;
+  --color-lavender: #B7A2FF;
+  --color-navy: #1C2541;
+
+  --font-display: "Archivo Black", "Space Grotesk", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F5EBDD;
+    color: #1C2541;
+    font-family: "Inter", system-ui, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #F5EBDD;
+    color: #1C2541;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #D8F13D;
+    color: #1C2541;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll var(--marquee-duration, 24s) linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse var(--marquee-duration, 24s) linear infinite;
+}
+
+.group:hover .pause-on-hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
