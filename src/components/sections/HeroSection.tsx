@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { Lock, Sparkles, Terminal, Zap } from "lucide-react";
+import { Lock, Zap } from "lucide-react";
 import { AuroraBackground } from "../ui/aurora-background";
 import { ShutterText } from "../ui/shutter-text";
 import { Marquee } from "../ui/marquee";
@@ -17,8 +17,6 @@ export function HeroSection() {
   });
 
   const visualY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const floatSlowY = useTransform(scrollYProgress, [0, 1], [0, -34]);
-  const floatFastY = useTransform(scrollYProgress, [0, 1], [0, -58]);
 
   return (
     <section id="top" ref={heroRef} className="relative pt-16 sm:pt-20">
@@ -196,31 +194,6 @@ export function HeroSection() {
                     </div>
                   )}
                 </div>
-
-                {/* Floating Parallax Element 1: AI Assistant Card (Bottom-Left) */}
-                <motion.div
-                  style={shouldReduceMotion ? undefined : { y: floatSlowY }}
-                  className="mt-3 border-2 border-[#1C2541] bg-[#B7A2FF] p-3 shadow-[4px_4px_0_#1C2541] sm:absolute sm:-bottom-7 sm:-left-6 sm:mt-0 sm:w-[238px]"
-                >
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-wider text-[#1C2541] uppercase">
-                    <Sparkles className="h-3.5 w-3.5 text-[#2547D0]" aria-hidden="true" />
-                    <span>AI Co-Builder</span>
-                  </div>
-                  <p className="mt-1 font-body text-xs leading-snug font-semibold text-[#1C2541]">
-                    &ldquo;Create a campus event showcase with interactive stages.&rdquo;
-                  </p>
-                </motion.div>
-
-                {/* Floating Parallax Element 2: Terminal Chip (Top-Right) */}
-                <motion.div
-                  style={shouldReduceMotion ? undefined : { y: floatFastY }}
-                  className="hidden border-2 border-[#1C2541] bg-[#1C2541] px-3.5 py-2 text-[#D8F13D] shadow-[4px_4px_0_#FF603D] sm:flex sm:items-center sm:gap-2 sm:absolute sm:-top-5 sm:-right-5"
-                >
-                  <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span className="font-mono text-xs font-bold tracking-tight">
-                    {"{ vibe: 'enabled' }"}
-                  </span>
-                </motion.div>
 
                 {/* Floating SVG Lightning Bolt */}
                 <motion.div
